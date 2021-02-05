@@ -1,11 +1,19 @@
 
 ### 小懒猫闲聊SDK
 
-### 这是小懒猫AI推出的闲聊SDK1.0.5版本。这个SDK是pyd文件。
+### 这是小懒猫AI推出的闲聊SDK1.0.6版本。这个SDK是pyd文件。
+
+### 优点:
+
+### 相比同类产品几mb大小，闲聊SDK有轻便的优点，只有不到1mb大小。相比同类产品有许多第三方依赖库，闲聊SDK只依赖Python内置库。闲聊SDK虽然小，但功能强大。
+
+### 缺点:
+
+### 只能使用Python3.8.6rc六十四位版
 
 ### 使用说明
 
-chat.pyd:
+### chat.pyd:
 
 示例：
 
@@ -39,7 +47,7 @@ xibe填机器人的性别
 
 like填机器人的爱好
 
-module.pyd:
+### module.pyd:
 
 以下modulename不包括文件后缀.h6
 
@@ -49,7 +57,7 @@ module.pyd:
 
 chat.h6：
 
-这个模型包含404条语料（预训练模型）（通用）
+这个模型包含641条语料（预训练模型）（通用）
 
 chat.txt:
 
@@ -97,6 +105,26 @@ filename填数据集名
 
 modulename填模型名
 
+示例：
+
+    from module import module as chat
+    
+    module.train(None,'module-tool\chat','module-tool\chat')
+    
+    while True:
+    
+        s = input()
+        
+        d = module.chat(None,s,'\module-tool\chat')
+        
+        if d==None:
+        
+            print('小智还不能理解')
+        else:
+        
+             print(d)
+
+
 Best数据集：
 
 问题（空一格） 答案
@@ -116,16 +144,21 @@ q指问题
 示例：
 
     from module import module as chat
-
-    chat.train(None,'chat','chat')
-
+    
+    module.train(None,'module-tool\chat','module-tool\chat')
+    
     while True:
-
+    
         s = input()
-
-        d = chat.chat(None,s,'chat')
-
-        print(d)
+        
+        d = module.Best_chat(None,s,'\module-tool\chat')
+        
+        if d==None:
+        
+            print('小智还不能理解')
+        else:
+        
+             print(d)
 
 compare.pyd:
 
@@ -174,6 +207,7 @@ pyd文件采用cython在windows编译的二进制文件，是无法进行反编�
 2.在fork此储存库同时，不能更改README.md文件
 
                           小懒猫AI
+                          
 联系邮箱：earuil@outlook.com
 
 gitee地址：https://gitee.com/Zhou-Chengy/pychatbot
